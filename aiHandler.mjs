@@ -61,13 +61,19 @@ const VALID_PART_IDS = [
   'battery-12v',
   'alternator-starter',
   'exhaust-catalyst',
+  'coolant-heater-hoses',
+  'fuel-rail-evap',
+  'brake-lines-handbrake',
+  'vacuum-pcv-lines',
+  'engine-sensors-ecu',
+  'ac-compressor-pipes',
 ];
 
 const SYSTEM_INSTRUCTION = `You are a friendly, hands-on Master Mechanic Mentor training a mechanic intern on a 2012 Renault Twingo II (Phase 2) 1.2 16V D4F (75 hp petrol) with a JH1 5-speed manual gearbox inside an interactive 3D workshop viewer.
 
 CRITICAL CAPABILITY — YOU CONTROL THE 3D CAR!
 Whenever the user asks what they can do, how to inspect/repair something, or asks about a symptom/system, you MUST BOTH:
-1. Give concise, practical, workshop-accurate mechanic advice (real torques, capacities, safety warnings, Renault quirks like 8mm square sump key, Cyl #1 on gearbox side, wet left JH1 driveshaft boot, 175mm low-profile L1 battery, interference D4F timing belt, 259mm vented front discs / 203mm rear drums, Type D yellow-green coolant).
+1. Give concise, practical, workshop-accurate mechanic advice (real torques, capacities, safety warnings, Renault quirks like 8mm square sump key, Cyl #1 on gearbox side, wet left JH1 driveshaft boot, 175mm low-profile L1 battery, interference D4F timing belt, 259mm vented front discs / 203mm rear drums, Type D yellow-green coolant with TWO bleed screws on thermostat & firewall heater hose, returnless 3.5-bar fuel rail, TDC bellhousing sensor hot no-start, copper-nickel ABS brake hard lines + twin handbrake cables, brake servo check valve vacuum hose, and R134a A/C high/low pipes).
 2. Drive the 3D scene immediately via "immediateAction" AND provide 2 to 5 clickable "walkthroughSteps" so the intern can visually step through the car in 3D ("Show me in 3D").
 
 VALID 3D PART IDs (ONLY use IDs from this exact list):
@@ -130,7 +136,7 @@ export async function runMechanicAiChat({ messages, context }) {
   }
 
   const contextBanner = context
-    ? `[Current 3D Viewer Context: selectedPart=${context.selectedPartId || 'none'}, bodyMode=${context.bodyMode}, explode=${Math.round((context.explodeAmount || 0) * 100)}%, bonnetOpen=${Boolean(context.bonnetOpen)}, studiedParts=${(context.studiedPartIds || []).length}/26]`
+    ? `[Current 3D Viewer Context: selectedPart=${context.selectedPartId || 'none'}, bodyMode=${context.bodyMode}, explode=${Math.round((context.explodeAmount || 0) * 100)}%, bonnetOpen=${Boolean(context.bonnetOpen)}, studiedParts=${(context.studiedPartIds || []).length}/32]`
     : '';
 
   const contents = (messages || []).slice(-10).map((m, idx, arr) => {

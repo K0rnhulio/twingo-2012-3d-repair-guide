@@ -13,7 +13,7 @@ Open the local URL shown in the terminal (usually `http://localhost:5173`).
 
 ## Interactive 3D & Training Features
 
-- **True-Scale 2012 Twingo II Phase 2 3D Model**: 26 clickable mechanical assemblies across 7 color-coded systems (Body, D4F Engine, JH1 Drivetrain, Cooling & Fuel, Brakes & Wheels, Suspension & Steering, Electrical & Exhaust).
+- **True-Scale 2012 Twingo II Phase 2 3D Model**: 32 clickable mechanical, plumbing & sensor assemblies across 7 color-coded systems (Body, D4F Engine, JH1 Drivetrain, Cooling & Fuel, Brakes & Wheels, Suspension & Steering, Electrical & Exhaust), including coolant/heater matrix hoses & dual bleed screws, returnless fuel rail/EVAP lines, Kunifer ABS brake hard lines + flexi hoses + handbrake cables, brake servo vacuum check valve & PCV breather, TDC/MAP/knock sensors & ECU wiring loom, and R134a A/C compressor/condenser/pipes with H/L ports.
 - **Cutaway & Inspection Views**:
   - **Solid / X-Ray / Chassis** display modes (`X`)
   - **Pop Bonnet** animated hood lift (`B`)

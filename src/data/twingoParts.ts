@@ -1796,4 +1796,386 @@ export const INITIAL_PARTS: VehiclePart[] = [
         'Escaping exhaust gases deposit fine black carbon soot around the edges of leaking gaskets, flexi pipes, or sleeve clamps.',
     },
   },
+
+  // ======================== PIPING, HOSES, CABLES & SENSORS ========================
+  {
+    id: 'coolant-heater-hoses',
+    code: 'D4F-CLH-27',
+    name: 'Coolant Pipes, Heater Matrix Hoses & Bleed Screws',
+    shortName: 'Coolant & Bleed Pipes',
+    system: 'cooling',
+    summary:
+      'Complete D4F coolant plumbing: upper/lower radiator hoses, continuous-flow cabin heater matrix pipes passing through the bulkhead, and the TWO critical bleed screws used to purge air locks.',
+    difficulty: 'Intermediate',
+    estimatedTime: '30 – 45 min (bleed & flush)',
+    serviceInterval: 'Inspect hose softness & spring clamps at every service',
+    anchor: [0.06, 0.72, 1.02],
+    explodeOffset: [0.18, 0.52, 0.35],
+    cameraOffset: [1.15, 0.65, 1.2],
+    specs: {
+      'Bleed Screw #1': 'Directly on/beside the gearbox-side thermostat housing',
+      'Bleed Screw #2': 'Inline plastic cap (looks like a bike tyre valve cap) on firewall heater hose',
+      'Heater Matrix Flow': 'Continuous flow — no water shut-off valve on D4F',
+      'Coolant Spec': 'Renault Glaceol RX Type D (5.5 – 6.0 L total)',
+    },
+    torqueSpecs: [
+      { fastener: 'Thermostat housing bleed screw', value: 'Hand snug (do not overtighten plastic)' },
+      { fastener: 'Heater hose inline bleed cap', value: 'Finger tight until seated' },
+    ],
+    tools: ['Spring hose clamp pliers', 'Header bleed funnel', 'Catch tray', 'Shop rags'],
+    commonFaults: [
+      'Airlock trapped in heater matrix after coolant change causing cold cabin air & erratic temp gauge',
+      'Snapped plastic heater-hose bleed screw from overtightening with pliers',
+      'Swollen or weeping lower radiator hose near oil filter drips',
+    ],
+    safetyWarnings: [
+      'NEVER crack open either bleed screw or the expansion cap while the coolant is hot/pressurized!',
+      'Always bleed BOTH screws (thermostat AND firewall heater hose) until a solid bubble-free stream appears.',
+    ],
+    repairSteps: [
+      {
+        id: 'chp-1',
+        title: 'Fill Expansion Tank & Open Both Bleed Screws (Cold)',
+        detail:
+          'Fill the expansion bottle to MAX with Type D coolant, then crack open the thermostat housing bleed screw AND the firewall heater-hose bleed cap until steady liquid flows with zero air bubbles.',
+      },
+      {
+        id: 'chp-2',
+        title: 'Close Screws, Set Cabin Heater HOT & Warm Up',
+        detail:
+          'Close both bleed points snug by hand, set cabin temperature dial to full HOT, start engine, and hold ~2,000 rpm periodically until the electric radiator fan cycles twice.',
+      },
+      {
+        id: 'chp-3',
+        title: 'Recheck Cold Level Next Morning',
+        detail:
+          'Allow engine to cool completely, verify coolant sits between MIN and MAX, and inspect all spring clamps and firewall heater pipe junctions for drips.',
+      },
+    ],
+    internNotes:
+      'Classic D4F gotcha: interns bleed the thermostat screw and forget the second bicycle-valve bleed cap on the rear heater hose near the firewall!',
+    quiz: {
+      question: 'Where are the TWO coolant air-bleed points located on a 2012 Twingo II 1.2 16V D4F?',
+      options: [
+        'One on the thermostat housing and one inline on the firewall heater matrix hose',
+        'One on the oil dipstick and one on the battery tray',
+        'Both on the bottom of the front bumper',
+        'The D4F has zero bleed screws',
+      ],
+      correctIndex: 0,
+      explanation:
+        'The D4F traps air easily unless you purge BOTH the thermostat housing bleed screw and the inline cap on the cabin heater hose at the bulkhead.',
+    },
+  },
+  {
+    id: 'fuel-rail-evap',
+    code: 'D4F-INJ-28',
+    name: 'Fuel Rail, 4 Injectors, Fuel Lines & EVAP Canister',
+    shortName: 'Fuel Rail & Lines',
+    system: 'cooling',
+    summary:
+      'Returnless 3.5-bar fuel supply line routed along the right underbody channel to the engine fuel rail & 4 injectors, paired with the EVAP charcoal canister and vapour purge line.',
+    difficulty: 'Intermediate',
+    estimatedTime: '1.0 hr (injectors — requires lifting upper plenum)',
+    serviceInterval: 'Inspect underbody line clips & quick-connects annually',
+    anchor: [0.22, 0.56, 0.35],
+    explodeOffset: [0.45, -0.15, 0.15],
+    cameraOffset: [1.55, 0.65, 1.35],
+    specs: {
+      'Fuel System Type': 'Returnless 3.5 bar (pressure regulated in tank, no return line)',
+      Injectors: '4× multi-hole solenoid injectors beneath upper composite plenum',
+      'Underbody Routing': 'Protected right-hand floor channel away from exhaust tunnel',
+      'EVAP System': 'Charcoal canister near rear-right arch + purge valve on intake',
+    },
+    torqueSpecs: [
+      { fastener: 'Fuel rail retaining bolts (M6)', value: '10 Nm' },
+      { fastener: 'Intake plenum bolts (removed for injector access)', value: '10 Nm' },
+    ],
+    tools: ['Quick-connect fuel line release tool', 'Fuel pressure gauge', 'New injector O-ring kit', 'Class B fire extinguisher'],
+    commonFaults: [
+      'Check Engine Light (P0443/P0444) from stuck EVAP purge solenoid or unclipped vapour hose',
+      'Misfire on one cylinder caused by clogged injector or brittle injector harness clip',
+      'Missing underbody heat shield causing vapour lock or sagging fuel pipe near exhaust',
+    ],
+    safetyWarnings: [
+      'Depressurize the 3.5-bar fuel rail before unclipping any green quick-connect fitting — wrap a shop rag around the coupling to catch spray.',
+      'Lubricate new injector O-rings lightly with clean silicone grease or petrol before pressing into the rail so they do not nick and leak.',
+    ],
+    repairSteps: [
+      {
+        id: 'fr-1',
+        title: 'Trace Underbody Fuel & EVAP Channels',
+        detail:
+          'Verify the supply pipe and EVAP vapour pipe are clipped securely in their factory plastic floor channels on the right side, well clear of the exhaust heat shield.',
+      },
+      {
+        id: 'fr-2',
+        title: 'Lift Intake Plenum to Access Rail & Injectors',
+        detail:
+          'Depressurize fuel system, unbolt the upper plastic intake plenum, unplug all 4 injector connectors, and inspect spray patterns / coil resistance (~12–16 Ω).',
+      },
+    ],
+    internNotes:
+      'Remember: the D4F is a RETURNLESS system — there is only ONE pressurised fuel feed pipe plus the EVAP vapour purge pipe running forward from the tank.',
+    quiz: {
+      question: 'Why does the 2012 Twingo II D4F fuel rail have only one fuel feed line and no return line?',
+      options: [
+        'It uses a returnless system with the 3.5-bar pressure regulator integrated inside the in-tank pump module',
+        'Excess fuel drains into the oil sump',
+        'It uses a mechanical carburettor float bowl',
+        'The return line runs through the coolant radiator',
+      ],
+      correctIndex: 0,
+      explanation:
+        'Fuel pressure is regulated directly inside the 40 L tank module at ~3.5 bar, eliminating a hot underbody return line.',
+    },
+  },
+  {
+    id: 'brake-lines-handbrake',
+    code: 'CN0-BKL-29',
+    name: 'ABS Hard Brake Lines, Flexi Hoses & Handbrake Cables',
+    shortName: 'Brake Lines & Cables',
+    system: 'brakes',
+    summary:
+      'Four rigid copper-nickel/steel hydraulic brake lines routed from the Bosch ABS block to all four flexible wheel hoses, plus twin mechanical handbrake cables running under the floor tunnel to the rear drums.',
+    difficulty: 'Intermediate',
+    estimatedTime: '45 min per flexi hose / 1.0 hr cables',
+    serviceInterval: 'Inspect rigid lines for rust & flexi hoses for cracking every MOT/service',
+    anchor: [-0.36, 0.34, 0.05],
+    explodeOffset: [-0.45, -0.45, 0.0],
+    cameraOffset: [-1.85, 0.6, 0.9],
+    specs: {
+      'Hard Line Material': '4.75 mm (3/16") steel / Kunifer brake tubing with M10×1 flare nuts',
+      'Flexi Hoses': '4× reinforced rubber hoses (2 front steering lock, 2 rear axle pivot)',
+      'Handbrake Cables': 'Dual independent Bowden cables routed clear of exhaust heat shield',
+      'Floor Routing': 'Left-side protected channel clips from ABS block to rear axle',
+    },
+    torqueSpecs: [
+      { fastener: 'M10×1 brake pipe flare union nuts', value: '14 – 18 Nm', note: 'ALWAYS use a 6-sided flare-nut spanner!' },
+      { fastener: 'Front flexi hose banjo / caliper union', value: '25 – 30 Nm' },
+    ],
+    tools: ['11 mm flare-nut (line) spanner', 'Brake hose clamp', 'Pressure brake bleeder', 'Inspection mirror'],
+    commonFaults: [
+      'Rounded brake pipe union nuts from using a standard open-end spanner instead of a flare-nut spanner',
+      'Perished rubber outer cracks on front flexi hoses near steering lock bend or rear axle flexi hoses',
+      'Seized or frayed rear handbrake cable causing one rear drum to drag and overheat',
+    ],
+    safetyWarnings: [
+      'NEVER use an ordinary open-ended spanner on rusty brake line nuts — always use a proper 11 mm 6-point flare-nut spanner!',
+      'Ensure handbrake cables never cross over the exhaust heat shield; exhaust heat melts the inner nylon cable liner rapidly.',
+    ],
+    repairSteps: [
+      {
+        id: 'bkl-1',
+        title: 'Inspect All 4 Flexi Hoses Under Steering Lock & Droop',
+        detail:
+          'Turn front wheels lock-to-lock and check both front flexi hoses for bulges or deep cracking; inspect rear flexi hoses at the torsion beam pivot for tension or dry rot.',
+      },
+      {
+        id: 'bkl-2',
+        title: 'Trace Rigid Lines & Handbrake Cable Clips',
+        detail:
+          'Follow the twin rear hard lines inside the left floor channel checking for corrosion under clips, and verify both handbrake cables glide freely without touching the exhaust.',
+      },
+    ],
+    internNotes:
+      'Rule #1 of brake plumbing: grab the 11 mm FLARE-NUT spanner first! Once you round off a soft M10 union nut, a 10-minute job becomes a 2-hour pipe-flaring job.',
+    quiz: {
+      question: 'Which wrench MUST you use when loosening or tightening M10 brake pipe union nuts?',
+      options: [
+        'A 6-sided flare-nut (line) spanner to grip 5 flats and prevent rounding',
+        'Pliers or vise-grips',
+        'An impact wrench with a 12-point socket',
+        'An adjustable crescent wrench',
+      ],
+      correctIndex: 0,
+      explanation:
+        'Brake pipe nuts are soft and often corroded; a flare-nut spanner wraps around 5 of the 6 hex flats to avoid stripping them.',
+    },
+  },
+  {
+    id: 'vacuum-pcv-lines',
+    code: 'D4F-VAC-30',
+    name: 'Brake Servo Vacuum Hose & PCV Breather Plumbing',
+    shortName: 'Vacuum & PCV Hoses',
+    system: 'engine',
+    summary:
+      'Molded engine-vacuum hose with inline one-way check valve feeding the brake booster, plus closed crankcase PCV oil-vapour breather piping from the rocker cover into the intake tract.',
+    difficulty: 'Beginner',
+    estimatedTime: '20 – 30 min',
+    serviceInterval: 'Inspect for splits, soft rubber & oil sludge every service',
+    anchor: [-0.12, 0.82, 0.94],
+    explodeOffset: [-0.25, 0.78, -0.22],
+    cameraOffset: [-1.1, 0.65, 1.15],
+    specs: {
+      'Brake Servo Hose': 'Thick rigid/rubber vacuum line w/ inline one-way non-return valve',
+      'PCV System': 'Integrated baffle in valve cover + breather hose to throttle/intake',
+      'Idle Vacuum Reading': '~-0.6 to -0.7 bar (18–21 inHg) steady at warm idle',
+    },
+    torqueSpecs: [
+      { fastener: 'Hose clamps / quick-release clips', value: 'Snug — verify click-lock engagement' },
+    ],
+    tools: ['Smoke leak tester (or carb spray cautiously)', 'Vacuum gauge', 'Hose pick'],
+    commonFaults: [
+      'Split brake servo vacuum hose causing BOTH a rock-hard brake pedal AND high/rough hunting idle',
+      'Sludged-up PCV breather channel building crankcase pressure and pushing oil past rocker/sump seals',
+      'Cracked small intake vacuum nipples triggering P0171 System Too Lean codes',
+    ],
+    safetyWarnings: [
+      'Verify the inline brake servo check valve is oriented with its arrow pointing toward the ENGINE intake manifold — reversing it eliminates brake assist!',
+    ],
+    repairSteps: [
+      {
+        id: 'vac-1',
+        title: 'Test Brake Servo One-Way Check Valve',
+        detail:
+          'Pull the vacuum hose check valve and blow through gently (with clean shop air/tester): air must pass ONLY toward the intake manifold and seal tightly toward the brake booster.',
+      },
+      {
+        id: 'vac-2',
+        title: 'Inspect PCV Breather Hose for Mayo/Sludge',
+        detail:
+          'Unclip the crankcase breather hose from the valve cover to the intake duct and check for thick yellow oil-water emulsion (common on short city trips) blocking airflow.',
+      },
+    ],
+    internNotes:
+      'If a customer complains of BOTH a hard brake pedal and a rough/high idle at the same time, look straight at the brake booster vacuum hose!',
+    quiz: {
+      question: 'Which two symptoms occur together when the brake servo vacuum hose splits open?',
+      options: [
+        'A hard wooden brake pedal AND a rough or high engine idle from unmetered air',
+        'Dead headlights and a stuck tailgate',
+        'Overheating coolant and slipping clutch',
+        'Squealing rear drums and flat tyres',
+      ],
+      correctIndex: 0,
+      explanation:
+        'A split booster hose leaks vacuum away from the brake servo (hard pedal) while letting unmetered air rush into the intake manifold (lean rough idle).',
+    },
+  },
+  {
+    id: 'engine-sensors-ecu',
+    code: 'D4F-SEN-31',
+    name: 'Engine ECU, TDC Crank Sensor, MAP, Knock & Loom',
+    shortName: 'Sensors & ECU Loom',
+    system: 'electrical',
+    summary:
+      'Engine management brain (ECU) beside the battery plus key D4F sensors: TDC crankshaft sensor on the JH1 bellhousing, MAP sensor on the intake plenum, knock sensor on the rear block, and corrugated main wiring loom.',
+    difficulty: 'Intermediate',
+    estimatedTime: '25 min (TDC / MAP sensor)',
+    serviceInterval: 'Scan OBD-II live data & inspect TDC connector on no-start',
+    anchor: [-0.14, 0.72, 1.06],
+    explodeOffset: [-0.42, 0.68, 0.12],
+    cameraOffset: [-1.2, 0.68, 1.25],
+    specs: {
+      'TDC Crank Sensor': 'Top of JH1 bellhousing (2× 10 mm bolts) — #1 Renault hot no-start part!',
+      'MAP Sensor': 'Clipped into top/side of composite intake plenum',
+      'Knock Sensor': 'Bolted to rear engine block wall (20 Nm — torque matters!)',
+      'OBD-II Port': 'Inside cabin below centre console / glovebox area',
+    },
+    torqueSpecs: [
+      { fastener: 'TDC crankshaft sensor bolts (2× M6)', value: '10 Nm' },
+      { fastener: 'Knock sensor center bolt (M8)', value: '20 Nm', note: 'Exact torque needed for accurate vibration sensing!' },
+    ],
+    tools: ['OBD-II diagnostic scanner (live RPM & MAP)', '10 mm socket + extension', 'Contact cleaner spray', 'Multimeter'],
+    commonFaults: [
+      'Engine cranks fine when warm but refuses to fire (zero RPM signal on scanner) = classic Renault TDC sensor / blue-or-black plug corrosion!',
+      'Hesitation or flat spot from oil-coated MAP sensor on intake plenum',
+      'Chafed engine loom wires where the harness rubs against the battery tray or ECU bracket',
+    ],
+    safetyWarnings: [
+      'Disconnect the 12V negative battery terminal before unplugging the main Engine ECU multi-pin connectors.',
+      'Never probe sensor wires by piercing insulation with sharp pins (causes future green copper corrosion) — always back-probe gently from the rear seal.',
+    ],
+    repairSteps: [
+      {
+        id: 'sen-1',
+        title: 'Diagnose Hot No-Start via Live Cranking RPM',
+        detail:
+          'Connect OBD-II scanner and watch Engine RPM while cranking: if it stays glued at 0 RPM, inspect/clean or replace the bellhousing TDC crankshaft sensor and upgraded loom pigtail.',
+      },
+      {
+        id: 'sen-2',
+        title: 'Check MAP Sensor Reading (KOEO)',
+        detail:
+          'With Key On Engine Off (KOEO), MAP pressure should read atmospheric (~98–102 kPa / ~1.0 bar), dropping cleanly to ~30–35 kPa at warm idle.',
+      },
+    ],
+    internNotes:
+      'Every Renault tech knows the TDC sensor by heart: sits right on top of the gearbox bellhousing, 2× 10 mm bolts, and causes 80% of intermittent hot no-starts!',
+    quiz: {
+      question: 'A 2012 Twingo II cranks normally when hot but refuses to start, and the OBD scanner shows 0 RPM while cranking. Which sensor is the #1 suspect?',
+      options: [
+        'The TDC (crankshaft position) sensor mounted on top of the JH1 bellhousing',
+        'The rear ABS wheel speed sensor',
+        'The windscreen washer level float',
+        'The A/C pressure switch',
+      ],
+      correctIndex: 0,
+      explanation:
+        'Without a valid crankshaft RPM pulse from the bellhousing TDC sensor, the ECU will not fire the spark plugs or injectors.',
+    },
+  },
+  {
+    id: 'ac-compressor-pipes',
+    code: 'CN0-ACP-32',
+    name: 'A/C Compressor, Condenser & High/Low Pipes',
+    shortName: 'A/C Pipes & Comp',
+    system: 'cooling',
+    summary:
+      'Belt-driven A/C compressor low on the front-right of the D4F block, front A/C condenser ahead of the radiator, and aluminum high-pressure (Red H) & low-pressure (Blue L) refrigerant lines entering the firewall.',
+    difficulty: 'Advanced',
+    estimatedTime: '45 min (A/C regas & leak test)',
+    serviceInterval: 'Inspect condenser fins & run A/C 10 min/week year-round to keep seals lubed',
+    anchor: [0.46, 0.56, 1.38],
+    explodeOffset: [0.78, 0.12, 0.72],
+    cameraOffset: [1.35, 0.58, 1.5],
+    specs: {
+      'Refrigerant Type': 'R134a (check under-bonnet yellow A/C label for exact gram weight, ~430–480 g)',
+      'Low-Pressure Port (Blue L)': 'Larger suction pipe returning cool vapour from firewall',
+      'High-Pressure Port (Red H)': 'Slim liquid pipe running from condenser to expansion block',
+      'Compressor Oil': 'PAG 46 (verify sticker specification)',
+    },
+    torqueSpecs: [
+      { fastener: 'A/C compressor mounting bolts (M8)', value: '24 Nm' },
+      { fastener: 'A/C pipe flange bolts (new green HNBR O-rings)', value: '8 – 10 Nm' },
+    ],
+    tools: ['Certified R134a A/C recovery/recharge machine', 'UV leak detector lamp + glasses', 'Green HNBR A/C O-ring kit'],
+    commonFaults: [
+      'Stone punctures corroding the bottom rows of the front A/C condenser (visible with UV dye)',
+      'Slow leak at aluminum pipe-to-compressor O-rings or Schrader service valve cores',
+      'A/C clutch not engaging because low gas pressure tripped the trinary pressure switch',
+    ],
+    safetyWarnings: [
+      'LEGAL & SAFETY RULE: NEVER vent refrigerant to atmosphere! Always evacuate and recover gas with a certified A/C recovery machine while wearing goggles and gloves (frostbite hazard).',
+    ],
+    repairSteps: [
+      {
+        id: 'ac-1',
+        title: 'Identify High (Red H) & Low (Blue L) Service Ports',
+        detail:
+          'Locate the Blue Low-Pressure port on the thicker suction line and Red High-Pressure port on the thinner liquid line along the right inner wing before attaching A/C machine couplers.',
+      },
+      {
+        id: 'ac-2',
+        title: 'Inspect Front Condenser & Pipe Mounts for Oil Stains',
+        detail:
+          'Look behind the lower front bumper grille with a UV torch — oily wet dust patches on the condenser fins pinpoint refrigerant leaks immediately.',
+      },
+    ],
+    internNotes:
+      'Quick visual trick: refrigerant carries compressor oil with it — so wherever you see greasy damp dirt stuck to an aluminum A/C pipe or condenser corner, you found the leak!',
+    quiz: {
+      question: 'What is the easiest visual clue that a stone-damaged front A/C condenser or pipe joint is leaking refrigerant?',
+      options: [
+        'A damp, oily patch of trapped dust (and UV dye glow) around the leak site',
+        'Bright blue coolant dripping from the tailpipe',
+        'White chalk dust on the rear tyres',
+        'A loud buzzing noise from the glovebox',
+      ],
+      correctIndex: 0,
+      explanation:
+        'Escaping A/C refrigerant carries PAG compressor oil out with it, creating a telltale greasy dirt patch that glows brightly under a UV lamp.',
+    },
+  },
 ];

@@ -29,11 +29,11 @@ interface AiMentorPanelProps {
 }
 
 const QUICK_PROMPTS = [
-  'What beginner maintenance jobs can I practice today?',
+  'Show me both coolant bleed screws & heater matrix pipes',
+  'Trace the ABS brake lines & handbrake cables in 3D',
+  'Where is the TDC crank sensor that causes hot no-start?',
   'Show me how to do an oil & filter change on this D4F',
-  'Walk me through inspecting front brakes & pads',
-  'Why is the D4F timing belt critical? Show me in 3D!',
-  'Car will not start — show me what to check first',
+  'Show me the A/C pipes, condenser & H/L service ports',
 ];
 
 export const AiMentorPanel: React.FC<AiMentorPanelProps> = ({

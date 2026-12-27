@@ -921,29 +921,15 @@ export function buildTwingoCar(partsData: VehiclePart[], mats: MaterialLibrary):
       radGroup.add(blade);
     }
 
-    // Upper & lower rubber coolant hoses connecting radiator to engine
-    const upperHose = createPipe(
-      [
-        [-0.30, 0.66, 1.52],
-        [-0.24, 0.72, 1.36],
-        [-0.08, 0.74, 1.22],
-      ],
-      0.018,
-      mats.rubber,
-      18
-    );
-    radGroup.add(upperHose);
-    const lowerHose = createPipe(
-      [
-        [0.34, 0.39, 1.52],
-        [0.36, 0.44, 1.34],
-        [0.32, 0.56, 1.18],
-      ],
-      0.018,
-      mats.rubber,
-      18
-    );
-    radGroup.add(lowerHose);
+    // Upper & lower radiator hose spigots (full hoses & clamps live in coolant-heater-hoses!)
+    const topSpigot = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.05, 14), mats.blackTrim);
+    topSpigot.rotation.x = Math.PI / 2;
+    topSpigot.position.set(-0.30, 0.66, 1.50);
+    radGroup.add(topSpigot);
+    const botSpigot = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.05, 14), mats.blackTrim);
+    botSpigot.rotation.x = Math.PI / 2;
+    botSpigot.position.set(0.34, 0.39, 1.50);
+    radGroup.add(botSpigot);
   }
   registerPart('radiator-fan', radGroup);
 
@@ -1022,19 +1008,10 @@ export function buildTwingoCar(partsData: VehiclePart[], mats: MaterialLibrary):
     lockRing.position.set(0.12, 0.455, -0.76);
     fuelGroup.add(lockRing);
 
-    // Supply fuel line running forward along chassis floor to engine rail
-    const fuelLine = createPipe(
-      [
-        [0.12, 0.45, -0.74],
-        [0.36, 0.31, -0.45],
-        [0.36, 0.31, 0.65],
-        [0.24, 0.78, 1.05],
-      ],
-      0.007,
-      mats.copperBrass,
-      24
-    );
-    fuelGroup.add(fuelLine);
+    // Quick-connect fuel outlet stub (full supply & EVAP lines live in fuel-rail-evap!)
+    const outletStub = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.032, 12), mats.fuelQuickClip);
+    outletStub.position.set(0.14, 0.47, -0.75);
+    fuelGroup.add(outletStub);
   }
   registerPart('fuel-tank-pump', fuelGroup);
 
@@ -1413,8 +1390,559 @@ export function buildTwingoCar(partsData: VehiclePart[], mats: MaterialLibrary):
     tailpipe.rotation.x = Math.PI / 2;
     tailpipe.position.set(-0.42, 0.24, -1.74);
     exhaustGroup.add(tailpipe);
+
+    // Braided stainless flexi-pipe sleeve under front subframe
+    const flexi = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.16, 16), mats.chrome);
+    flexi.rotation.x = Math.PI / 2;
+    flexi.position.set(0.08, 0.21, 0.88);
+    exhaustGroup.add(flexi);
+
+    // Stamped aluminum underbody exhaust heat shields separating tunnel from fuel/brake lines!
+    const tunnelShield = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.012, 1.32), mats.heatShield);
+    tunnelShield.position.set(0.03, 0.252, -0.02);
+    exhaustGroup.add(tunnelShield);
+    const rearShield = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.012, 0.30), mats.heatShield);
+    rearShield.position.set(-0.26, 0.35, -1.55);
+    exhaustGroup.add(rearShield);
   }
   registerPart('exhaust-catalyst', exhaustGroup);
+
+  // =========================================================================
+  // 27. COOLANT PIPES, HEATER MATRIX HOSES & DUAL BLEED SCREWS
+  // =========================================================================
+  const coolantPipesGroup = new THREE.Group();
+  {
+    // Upper radiator hose (thermostat housing -> top left radiator)
+    coolantPipesGroup.add(
+      createPipe(
+        [
+          [-0.08, 0.73, 1.15],
+          [-0.22, 0.72, 1.34],
+          [-0.30, 0.66, 1.50],
+        ],
+        0.019,
+        mats.coolantHose,
+        24
+      )
+    );
+    // Lower radiator return hose (bottom right radiator -> water pump inlet)
+    coolantPipesGroup.add(
+      createPipe(
+        [
+          [0.34, 0.39, 1.50],
+          [0.38, 0.43, 1.33],
+          [0.38, 0.58, 1.13],
+        ],
+        0.019,
+        mats.coolantHose,
+        24
+      )
+    );
+    // Expansion tank lower feed hose -> water pump circuit
+    coolantPipesGroup.add(
+      createPipe(
+        [
+          [0.47, 0.74, 0.96],
+          [0.46, 0.62, 0.98],
+          [0.40, 0.59, 1.07],
+        ],
+        0.012,
+        mats.coolantHose,
+        18
+      )
+    );
+    // Small top degas / vent bleed pipe from radiator top to expansion tank
+    coolantPipesGroup.add(
+      createPipe(
+        [
+          [-0.28, 0.69, 1.52],
+          [0.14, 0.73, 1.44],
+          [0.45, 0.85, 1.03],
+        ],
+        0.007,
+        mats.coolantHose,
+        24
+      )
+    );
+    // Cabin Heater Matrix FEED & RETURN hoses passing through firewall bulkhead!
+    coolantPipesGroup.add(
+      createPipe(
+        [
+          [-0.08, 0.72, 1.10],
+          [-0.04, 0.72, 0.90],
+          [0.04, 0.71, 0.66],
+        ],
+        0.014,
+        mats.coolantHose,
+        20
+      )
+    );
+    coolantPipesGroup.add(
+      createPipe(
+        [
+          [0.08, 0.66, 1.04],
+          [0.09, 0.66, 0.88],
+          [0.10, 0.68, 0.66],
+        ],
+        0.014,
+        mats.coolantHose,
+        20
+      )
+    );
+    // Cabin heater core aluminum block behind firewall (visible in X-Ray!)
+    const heaterCore = new THREE.Mesh(new THREE.BoxGeometry(0.20, 0.16, 0.05), mats.radiatorCore);
+    heaterCore.position.set(0.07, 0.68, 0.62);
+    coolantPipesGroup.add(heaterCore);
+
+    // Stainless spring hose clamp rings on main junctions
+    const clampCoords: [number, number, number][] = [
+      [-0.29, 0.665, 1.48],
+      [-0.10, 0.73, 1.18],
+      [0.35, 0.40, 1.47],
+      [0.04, 0.71, 0.74],
+      [0.10, 0.68, 0.74],
+    ];
+    clampCoords.forEach(([cx, cy, cz]) => {
+      const clamp = new THREE.Mesh(new THREE.TorusGeometry(0.021, 0.004, 8, 16), mats.chrome);
+      clamp.position.set(cx, cy, cz);
+      coolantPipesGroup.add(clamp);
+    });
+
+    // BLEED SCREW #1 (on thermostat housing — bright Type D green-yellow cap!)
+    const bleed1 = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.024, 12), mats.coolantYellowGreen);
+    bleed1.position.set(-0.08, 0.77, 1.14);
+    coolantPipesGroup.add(bleed1);
+
+    // BLEED SCREW #2 (bicycle-valve style inline bleed cap on firewall heater hose!)
+    const bleed2 = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.028, 12), mats.coolantYellowGreen);
+    bleed2.position.set(-0.02, 0.745, 0.86);
+    coolantPipesGroup.add(bleed2);
+  }
+  registerPart('coolant-heater-hoses', coolantPipesGroup);
+
+  // =========================================================================
+  // 28. FUEL RAIL, 4 INJECTORS, UNDERBODY FUEL/EVAP LINES & CHARCOAL CANISTER
+  // =========================================================================
+  const fuelRailGroup = new THREE.Group();
+  {
+    // Returnless metallic fuel rail running horizontally across cylinder head
+    const rail = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.36, 16), mats.chrome);
+    rail.rotation.z = Math.PI / 2;
+    rail.position.set(0.16, 0.805, 1.245);
+    fuelRailGroup.add(rail);
+
+    // 4 electronic fuel injectors seated vertically under rail + blue caps
+    for (let i = 0; i < 4; i++) {
+      const ix = 0.01 + i * 0.1;
+      const injBody = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.007, 0.055, 12), mats.bluePortCap);
+      injBody.position.set(ix, 0.775, 1.245);
+      fuelRailGroup.add(injBody);
+    }
+
+    // Green quick-connect coupling at right end of fuel rail
+    const railQuick = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.028, 12), mats.fuelQuickClip);
+    railQuick.rotation.z = Math.PI / 2;
+    railQuick.position.set(0.35, 0.805, 1.245);
+    fuelRailGroup.add(railQuick);
+
+    // Protected right-side underbody high-pressure fuel supply pipe (Tank -> Rail)
+    fuelRailGroup.add(
+      createPipe(
+        [
+          [0.14, 0.47, -0.75],
+          [0.34, 0.31, -0.58],
+          [0.36, 0.255, 0.45],
+          [0.38, 0.32, 0.78],
+          [0.38, 0.74, 0.96],
+          [0.36, 0.805, 1.245],
+        ],
+        0.0085,
+        mats.fuelLineNylon,
+        36
+      )
+    );
+
+    // EVAP Charcoal Canister tucked near rear-right wheel arch / fuel tank!
+    const canister = new THREE.Mesh(new THREE.CylinderGeometry(0.058, 0.058, 0.20, 18), mats.blackTrim);
+    canister.position.set(0.46, 0.36, -0.82);
+    fuelRailGroup.add(canister);
+
+    // EVAP vapour purge line running parallel to fuel line -> intake purge solenoid
+    fuelRailGroup.add(
+      createPipe(
+        [
+          [0.46, 0.45, -0.82],
+          [0.40, 0.255, -0.40],
+          [0.40, 0.255, 0.55],
+          [0.42, 0.65, 0.88],
+          [0.34, 0.84, 1.06],
+        ],
+        0.0065,
+        mats.fuelQuickClip,
+        32
+      )
+    );
+    // EVAP purge solenoid valve near intake manifold
+    const purgeValve = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.05, 14), mats.darkSteel);
+    purgeValve.position.set(0.34, 0.84, 1.06);
+    fuelRailGroup.add(purgeValve);
+  }
+  registerPart('fuel-rail-evap', fuelRailGroup);
+
+  // =========================================================================
+  // 29. ABS HARD BRAKE LINES, 4 FLEXI HOSES & TWIN HANDBRAKE CABLES
+  // =========================================================================
+  const brakeLinesGroup = new THREE.Group();
+  {
+    // Master cylinder -> ABS block twin copper-nickel supply pipes
+    brakeLinesGroup.add(
+      createPipe(
+        [
+          [-0.36, 0.75, 0.89],
+          [-0.44, 0.74, 0.90],
+          [-0.50, 0.70, 0.87],
+        ],
+        0.0045,
+        mats.kuniferBrakeLine,
+        14
+      )
+    );
+    brakeLinesGroup.add(
+      createPipe(
+        [
+          [-0.36, 0.75, 0.84],
+          [-0.44, 0.72, 0.85],
+          [-0.50, 0.70, 0.84],
+        ],
+        0.0045,
+        mats.kuniferBrakeLine,
+        14
+      )
+    );
+
+    // Front Left rigid brake line (ABS -> FL wheel arch) + flexible rubber brake hose (-> FL caliper)
+    brakeLinesGroup.add(
+      createPipe(
+        [
+          [-0.52, 0.65, 0.88],
+          [-0.56, 0.52, 0.98],
+          [-0.58, 0.44, 1.04],
+        ],
+        0.0045,
+        mats.kuniferBrakeLine,
+        14
+      )
+    );
+    brakeLinesGroup.add(
+      createPipe(
+        [
+          [-0.58, 0.44, 1.04],
+          [-0.63, 0.39, 1.01],
+          [-0.66, 0.34, 1.035],
+        ],
+        0.0075,
+        mats.rubber,
+        14
+      )
+    );
+
+    // Front Right rigid brake line (ABS -> across firewall -> FR arch) + flexi hose (-> FR caliper)
+    brakeLinesGroup.add(
+      createPipe(
+        [
+          [-0.48, 0.65, 0.83],
+          [0.0, 0.62, 0.76],
+          [0.54, 0.56, 0.84],
+          [0.58, 0.44, 1.04],
+        ],
+        0.0045,
+        mats.kuniferBrakeLine,
+        24
+      )
+    );
+    brakeLinesGroup.add(
+      createPipe(
+        [
+          [0.58, 0.44, 1.04],
+          [0.63, 0.39, 1.01],
+          [0.66, 0.34, 1.035],
+        ],
+        0.0075,
+        mats.rubber,
+        14
+      )
+    );
+
+    // Twin Rear Rigid Brake Lines running down protected LEFT floor channel (ABS -> rear axle flexis)
+    for (const [offsetX, targetSide] of [
+      [-0.36, -1],
+      [-0.32, 1],
+    ] as const) {
+      brakeLinesGroup.add(
+        createPipe(
+          [
+            [-0.50, 0.63, 0.84],
+            [-0.46, 0.27, 0.68],
+            [offsetX, 0.255, -0.15],
+            [offsetX, 0.26, -0.88],
+            [targetSide * 0.48, 0.28, -1.04],
+          ],
+          0.0045,
+          mats.kuniferBrakeLine,
+          30
+        )
+      );
+      // Rear flexible brake hose bridging body bracket to rear torsion-beam drum backing plate!
+      brakeLinesGroup.add(
+        createPipe(
+          [
+            [targetSide * 0.48, 0.28, -1.04],
+            [targetSide * 0.56, 0.30, -1.14],
+            [targetSide * 0.62, 0.31, -1.22],
+          ],
+          0.0075,
+          mats.rubber,
+          14
+        )
+      );
+    }
+
+    // Dual Mechanical Handbrake Cables exiting center cabin console -> rear 203 mm drums!
+    const hbEqualizer = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.025, 0.05), mats.darkSteel);
+    hbEqualizer.position.set(0, 0.34, -0.18);
+    brakeLinesGroup.add(hbEqualizer);
+    for (const s of [-1, 1] as const) {
+      brakeLinesGroup.add(
+        createPipe(
+          [
+            [s * 0.03, 0.33, -0.20],
+            [s * 0.16, 0.255, -0.52],
+            [s * 0.34, 0.27, -0.96],
+            [s * 0.52, 0.28, -1.15],
+            [s * 0.62, 0.27, -1.22],
+          ],
+          0.0055,
+          mats.exhaustSteel,
+          24
+        )
+      );
+    }
+  }
+  registerPart('brake-lines-handbrake', brakeLinesGroup);
+
+  // =========================================================================
+  // 30. BRAKE SERVO VACUUM HOSE (+ CHECK VALVE) & PCV BREATHER PLUMBING
+  // =========================================================================
+  const vacuumGroup = new THREE.Group();
+  {
+    // Molded Brake Servo Vacuum Hose (Intake plenum -> One-way check valve -> Brake servo drum)
+    vacuumGroup.add(
+      createPipe(
+        [
+          [0.04, 0.86, 1.06],
+          [-0.14, 0.85, 0.94],
+          [-0.28, 0.82, 0.84],
+          [-0.34, 0.79, 0.80],
+        ],
+        0.011,
+        mats.vacuumHose,
+        20
+      )
+    );
+    // Distinct white/black inline One-Way Vacuum Check Valve!
+    const checkValve = new THREE.Mesh(new THREE.CylinderGeometry(0.017, 0.017, 0.044, 16), mats.chrome);
+    checkValve.rotation.z = Math.PI / 2;
+    checkValve.rotation.y = 0.55;
+    checkValve.position.set(-0.18, 0.84, 0.91);
+    vacuumGroup.add(checkValve);
+
+    // Closed Crankcase PCV Breather Hose (Valve cover rear baffle -> Intake throttle duct)
+    vacuumGroup.add(
+      createPipe(
+        [
+          [0.22, 0.87, 1.04],
+          [0.10, 0.895, 1.08],
+          [-0.04, 0.875, 1.21],
+        ],
+        0.0095,
+        mats.vacuumHose,
+        18
+      )
+    );
+    // Secondary small MAP/EVAP vacuum line
+    vacuumGroup.add(
+      createPipe(
+        [
+          [0.30, 0.86, 1.12],
+          [0.34, 0.855, 1.09],
+          [0.34, 0.84, 1.06],
+        ],
+        0.0055,
+        mats.vacuumHose,
+        12
+      )
+    );
+  }
+  registerPart('vacuum-pcv-lines', vacuumGroup);
+
+  // =========================================================================
+  // 31. ENGINE ECU, TDC CRANK SENSOR, MAP SENSOR, KNOCK SENSOR & MAIN LOOM
+  // =========================================================================
+  const sensorsGroup = new THREE.Group();
+  {
+    // Engine ECU (finned aluminum brain bolted behind/beside battery on left inner wing)
+    const ecu = new THREE.Mesh(new THREE.BoxGeometry(0.042, 0.145, 0.135), mats.aluminum);
+    ecu.position.set(-0.56, 0.74, 0.96);
+    sensorsGroup.add(ecu);
+    const ecuPlug = new THREE.Mesh(new THREE.BoxGeometry(0.052, 0.09, 0.045), mats.blackTrim);
+    ecuPlug.position.set(-0.52, 0.74, 0.96);
+    sensorsGroup.add(ecuPlug);
+
+    // TDC CRANKSHAFT SENSOR right on top of the JH1 bellhousing flange (classic Renault hot no-start!)
+    const tdcMount = new THREE.Mesh(new THREE.BoxGeometry(0.052, 0.022, 0.032), mats.sensorAccent);
+    tdcMount.position.set(-0.08, 0.675, 1.15);
+    sensorsGroup.add(tdcMount);
+    const tdcPlug = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.036, 12), mats.bluePortCap);
+    tdcPlug.position.set(-0.08, 0.70, 1.15);
+    sensorsGroup.add(tdcPlug);
+
+    // MAP SENSOR clipped into top of intake manifold plenum
+    const mapSensor = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.032, 0.036), mats.sensorAccent);
+    mapSensor.position.set(0.24, 0.905, 1.16);
+    sensorsGroup.add(mapSensor);
+
+    // KNOCK SENSOR bolted to rear wall of D4F engine block
+    const knockSensor = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.022, 16), mats.sensorAccent);
+    knockSensor.rotation.x = Math.PI / 2;
+    knockSensor.position.set(0.18, 0.60, 1.02);
+    sensorsGroup.add(knockSensor);
+
+    // Corrugated Main Engine Wiring Loom trunk (ECU -> Gearbox/TDC -> Plenum/Injectors -> Alternator)
+    sensorsGroup.add(
+      createPipe(
+        [
+          [-0.50, 0.74, 0.98],
+          [-0.30, 0.73, 1.02],
+          [-0.08, 0.71, 1.12],
+          [0.14, 0.84, 1.06],
+          [0.24, 0.89, 1.16],
+        ],
+        0.011,
+        mats.wireLoom,
+        28
+      )
+    );
+    // Bright Red Positive (B+) Heavy Starter & Alternator Power Cable from Battery (+)
+    sensorsGroup.add(
+      createPipe(
+        [
+          [-0.40, 0.84, 1.24],
+          [-0.24, 0.72, 1.26],
+          [0.08, 0.60, 1.02],
+          [0.28, 0.62, 1.30],
+        ],
+        0.008,
+        mats.redPlastic,
+        24
+      )
+    );
+    // Braided Copper Negative Battery-to-Chassis & Gearbox Earth Strap
+    sensorsGroup.add(
+      createPipe(
+        [
+          [-0.52, 0.84, 1.24],
+          [-0.58, 0.72, 1.26],
+          [-0.42, 0.58, 1.18],
+        ],
+        0.007,
+        mats.copperBrass,
+        16
+      )
+    );
+  }
+  registerPart('engine-sensors-ecu', sensorsGroup);
+
+  // =========================================================================
+  // 32. A/C COMPRESSOR, FRONT CONDENSER & HIGH/LOW ALUMINUM PIPES (+ PORTS)
+  // =========================================================================
+  const acGroup = new THREE.Group();
+  {
+    // Thin front A/C Condenser sitting directly ahead of the coolant radiator
+    const condenser = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.34, 0.022), mats.acAluminumPipe);
+    condenser.position.set(0.02, 0.52, 1.595);
+    acGroup.add(condenser);
+
+    // Belt-driven A/C Compressor mounted low on front-right of D4F block
+    const comp = new THREE.Mesh(new THREE.CylinderGeometry(0.056, 0.056, 0.125, 18), mats.aluminum);
+    comp.rotation.z = Math.PI / 2;
+    comp.position.set(0.32, 0.44, 1.32);
+    acGroup.add(comp);
+    const compClutch = new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.044, 0.026, 18), mats.darkSteel);
+    compClutch.rotation.z = Math.PI / 2;
+    compClutch.position.set(0.405, 0.44, 1.32);
+    acGroup.add(compClutch);
+
+    // HIGH-PRESSURE liquid aluminum pipe (Condenser -> Right inner wing -> Firewall TXV block)
+    acGroup.add(
+      createPipe(
+        [
+          [0.33, 0.48, 1.59],
+          [0.52, 0.52, 1.48],
+          [0.56, 0.62, 1.18],
+          [0.52, 0.66, 0.82],
+          [0.26, 0.68, 0.72],
+        ],
+        0.0075,
+        mats.acAluminumPipe,
+        28
+      )
+    );
+    // LOW-PRESSURE larger suction aluminum pipe (Firewall TXV -> Right wing -> Compressor)
+    acGroup.add(
+      createPipe(
+        [
+          [0.26, 0.63, 0.72],
+          [0.54, 0.60, 0.86],
+          [0.58, 0.54, 1.24],
+          [0.44, 0.46, 1.34],
+          [0.34, 0.46, 1.32],
+        ],
+        0.0115,
+        mats.acAluminumPipe,
+        28
+      )
+    );
+    // Compressor discharge pipe -> Condenser inlet
+    acGroup.add(
+      createPipe(
+        [
+          [0.32, 0.44, 1.38],
+          [0.36, 0.43, 1.54],
+          [0.33, 0.56, 1.59],
+        ],
+        0.009,
+        mats.acAluminumPipe,
+        16
+      )
+    );
+
+    // Distinct RED High-Pressure (H) & BLUE Low-Pressure (L) R134a Service Port Caps!
+    const highCap = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.024, 12), mats.redPlastic);
+    highCap.position.set(0.55, 0.645, 1.14);
+    acGroup.add(highCap);
+    const lowCap = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.024, 12), mats.bluePortCap);
+    lowCap.position.set(0.57, 0.575, 1.18);
+    acGroup.add(lowCap);
+
+    // Windscreen Washer Bottle + Blue Cap tucked in front-right inner wing!
+    const washerTank = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.18, 0.14), mats.plasticReservoir);
+    washerTank.position.set(0.56, 0.58, 1.44);
+    acGroup.add(washerTank);
+    const washerCap = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.018, 14), mats.bluePortCap);
+    washerCap.position.set(0.56, 0.70, 1.44);
+    acGroup.add(washerCap);
+  }
+  registerPart('ac-compressor-pipes', acGroup);
 
   // =========================================================================
   // VISUAL STATE UPDATER (Solid / X-Ray / Hidden / Highlight / Isolate)

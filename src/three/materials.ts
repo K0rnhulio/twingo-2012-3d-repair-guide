@@ -31,6 +31,16 @@ export interface MaterialLibrary {
   radiatorCore: THREE.MeshStandardMaterial;
   beltRubber: THREE.MeshStandardMaterial;
   wireEdge: THREE.LineBasicMaterial;
+  coolantHose: THREE.MeshStandardMaterial;
+  kuniferBrakeLine: THREE.MeshStandardMaterial;
+  fuelLineNylon: THREE.MeshStandardMaterial;
+  fuelQuickClip: THREE.MeshStandardMaterial;
+  acAluminumPipe: THREE.MeshStandardMaterial;
+  bluePortCap: THREE.MeshStandardMaterial;
+  vacuumHose: THREE.MeshStandardMaterial;
+  sensorAccent: THREE.MeshStandardMaterial;
+  wireLoom: THREE.MeshStandardMaterial;
+  heatShield: THREE.MeshStandardMaterial;
   setPaintColor: (colorId: PaintColorId) => void;
   dispose: () => void;
 }
@@ -318,6 +328,69 @@ export function createMaterialLibrary(initialPaint: PaintColorId = 'blue'): Mate
     opacity: 0.32,
   });
 
+  const coolantHose = new THREE.MeshStandardMaterial({
+    color: '#1b353d',
+    roughness: 0.72,
+    metalness: 0.08,
+  });
+
+  const kuniferBrakeLine = new THREE.MeshStandardMaterial({
+    color: '#d49b4b',
+    metalness: 0.86,
+    roughness: 0.26,
+  });
+
+  const fuelLineNylon = new THREE.MeshStandardMaterial({
+    color: '#1f2933',
+    roughness: 0.55,
+    metalness: 0.15,
+  });
+
+  const fuelQuickClip = new THREE.MeshStandardMaterial({
+    color: '#22c55e',
+    roughness: 0.42,
+    metalness: 0.08,
+  });
+
+  const acAluminumPipe = new THREE.MeshStandardMaterial({
+    color: '#dbe4ee',
+    metalness: 0.9,
+    roughness: 0.2,
+  });
+
+  const bluePortCap = new THREE.MeshStandardMaterial({
+    color: '#2563eb',
+    roughness: 0.38,
+    metalness: 0.08,
+  });
+
+  const vacuumHose = new THREE.MeshStandardMaterial({
+    color: '#262b34',
+    roughness: 0.82,
+    metalness: 0.06,
+  });
+
+  const sensorAccent = new THREE.MeshStandardMaterial({
+    color: '#06b6d4',
+    emissive: '#083344',
+    emissiveIntensity: 0.35,
+    roughness: 0.38,
+    metalness: 0.25,
+  });
+
+  const wireLoom = new THREE.MeshStandardMaterial({
+    color: '#171b22',
+    roughness: 0.9,
+    metalness: 0.05,
+  });
+
+  const heatShield = new THREE.MeshStandardMaterial({
+    color: '#aab4bf',
+    metalness: 0.82,
+    roughness: 0.42,
+    side: THREE.DoubleSide,
+  });
+
   const allMaterials = [
     paint,
     paintXray,
@@ -347,6 +420,16 @@ export function createMaterialLibrary(initialPaint: PaintColorId = 'blue'): Mate
     radiatorCore,
     beltRubber,
     wireEdge,
+    coolantHose,
+    kuniferBrakeLine,
+    fuelLineNylon,
+    fuelQuickClip,
+    acAluminumPipe,
+    bluePortCap,
+    vacuumHose,
+    sensorAccent,
+    wireLoom,
+    heatShield,
   ];
 
   return {
@@ -378,6 +461,16 @@ export function createMaterialLibrary(initialPaint: PaintColorId = 'blue'): Mate
     radiatorCore,
     beltRubber,
     wireEdge,
+    coolantHose,
+    kuniferBrakeLine,
+    fuelLineNylon,
+    fuelQuickClip,
+    acAluminumPipe,
+    bluePortCap,
+    vacuumHose,
+    sensorAccent,
+    wireLoom,
+    heatShield,
     setPaintColor(colorId: PaintColorId) {
       const hex = PAINT_OPTIONS.find((p) => p.id === colorId)?.hex ?? '#1d5fa7';
       paint.color.set(hex);
